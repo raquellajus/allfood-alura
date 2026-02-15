@@ -10,7 +10,7 @@ const FormularioPrato = () => {
 
     const [nomePrato, setNomePrato] = useState('')
     const [descricao, setDescricao] = useState('')
-    
+
     const [tag, setTag] = useState('')
     const [restaurante, setRestaurante] = useState('')
 
@@ -23,7 +23,7 @@ const FormularioPrato = () => {
         http.get<{ tags: ITag[] }>('tags/')
             .then(resposta => setTags(resposta.data.tags))
         http.get<IRestaurante[]>('restaurantes/')
-        .then(resposta => setRestaurantes(resposta.data))
+            .then(resposta => setRestaurantes(resposta.data))
     }, [])
 
     const selecionarArquivo = (evento: React.ChangeEvent<HTMLInputElement>) => {
@@ -47,7 +47,7 @@ const FormularioPrato = () => {
         formData.append('restaurante', restaurante)
 
         if (imagem) {
-            formData.append('imaagem', imagem)
+            formData.append('imagem', imagem)
         }
 
         http.request({
@@ -95,23 +95,23 @@ const FormularioPrato = () => {
 
                 <FormControl margin="dense" fullWidth >
                     <InputLabel id="select-tag">Tag</InputLabel>
-                    <Select labelId="select-tag" value={tag} onChange={evento => setTag(evento.target.value)}> 
+                    <Select labelId="select-tag" value={tag} onChange={evento => setTag(evento.target.value)}>
                         {tags.map(tag => <MenuItem key={tag.id} value={tag.value}>
                             {tag.value}
                         </MenuItem>)}
                     </Select>
                 </FormControl>
 
-                    <FormControl margin="dense" fullWidth >
+                <FormControl margin="dense" fullWidth >
                     <InputLabel id="select-restaurante">Restaurante</InputLabel>
-                    <Select labelId="select-restaurante" value={restaurante} onChange={evento => setRestaurante(evento.target.value)}> 
+                    <Select labelId="select-restaurante" value={restaurante} onChange={evento => setRestaurante(evento.target.value)}>
                         {restaurantes.map(restaurante => <MenuItem key={restaurante.id} value={restaurante.id}>
                             {restaurante.nome}
                         </MenuItem>)}
                     </Select>
                 </FormControl>
 
-                <input type="file" onChange={selecionarArquivo}/>
+                <input type="file" onChange={selecionarArquivo} />
 
                 <Button sx={{ marginTop: 2 }} type="submit" fullWidth variant="outlined">Salvar</Button>
             </Box>
